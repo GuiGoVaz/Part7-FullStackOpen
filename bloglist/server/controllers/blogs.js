@@ -1,7 +1,36 @@
 const blogsRouter = require("express").Router();
 const Blog = require("../models/blog");
 const User = require("../models/user");
+const Comment = require("../models/comment");
 const middleware = require("../middleware/token");
+const blog = require("../models/blog");
+
+//comments
+blogsRouter.post("/:id/comments", async (request, response) => {
+  const blog = await Blog.findById(request.params.id);
+  const { content } = request.body;
+  if (!content) {
+    return response.status(400).json({ error: "content missing" });
+  }
+  const comment = new Comment(request.body);
+  const savedComment = await comment.save();
+  blog.comments = blog.comments.concat(savedComment._id);
+  const savedBlog = await blog.save();
+  await savedBlog.populate("comments", { content: 1 });
+  response.status(201).json(savedBlog.comments);
+});
+blogsRouter.get("/:id/comments", async (request, response) => {
+  const blogs = await Blog.findById(request.params.id).populate("comments", {
+    content: 1,
+  });
+  if (blogs) {
+    response.json(blogs.comments);
+  } else {
+    response.status(404).end();
+  }
+});
+
+//blogs
 
 blogsRouter.get("/", async (request, response) => {
   const blogs = await Blog.find({}).populate("user", { username: 1, name: 1 });
@@ -28,6 +57,9 @@ blogsRouter.post("/", middleware.userExtractor, async (request, response) => {
     return response.status(400).json({ error: "UserId missing or not valid" });
   } */
   const user = request.user;
+  if (!user) {
+    return response.status(400).json({ error: "blog without user" });
+  }
 
   const blog = new Blog(request.body);
   blog.user = user._id;

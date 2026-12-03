@@ -1,16 +1,22 @@
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom";
+import { useBlogs } from "../hooks/useBlogs";
 
-const BlogForm = ({ blogs }) => {
+const BlogForm = () => {
+  const { blogs = [] } = useBlogs();
 
-  blogs.sort((a, b) => b.likes - a.likes);
+  const sortedBlogs = [...blogs].sort((a, b) => b.likes - a.likes);
   return (
     <ul>
-      {blogs.map(blog => {
-        return (<li key={blog.id}><Link to={`/blogs/${blog.id}`}>{`${blog.title} by ${blog.author}`}</Link></li>)
-      }
-      )}</ul>
-  )
-}
-export default BlogForm
-
-
+      {sortedBlogs.map((blog) => {
+        return (
+          <li key={blog.id}>
+            <Link
+              to={`/blogs/${blog.id}`}
+            >{`${blog.title} by ${blog.author}`}</Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+};
+export default BlogForm;

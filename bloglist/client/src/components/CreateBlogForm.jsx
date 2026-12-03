@@ -1,37 +1,37 @@
-import { useState } from 'react'
-import Notification from './Notification'
-import { TextField, Button } from '@mui/material'
-import { useNavigate } from 'react-router-dom'
+import { useState } from "react";
+import Notification from "./Notification";
+import { TextField, Button } from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import useLogin from "../hooks/useLogin";
 
-const CreateBlogForm = ({ handleCreateBlog, notifMessage, user }) => {
-  const [title, setTitle] = useState('')
-  const [author, setAuthor] = useState('')
-  const [url, setUrl] = useState('')
-  const navigate = useNavigate()
+const CreateBlogForm = ({ handleCreateBlog }) => {
+  const [title, setTitle] = useState("");
+  const [author, setAuthor] = useState("");
+  const [url, setUrl] = useState("");
+  const navigate = useNavigate();
+  const { state: loginState } = useLogin();
 
-  const handler = async event => {
-    event.preventDefault()
+  const handler = async (event) => {
+    event.preventDefault();
     const blogObject = {
       title: title,
       author: author,
-      url: url
-    }
+      url: url,
+    };
     try {
-      await handleCreateBlog(blogObject)
-      setTitle('')
-      setAuthor('')
-      setUrl('')
-    }
-    catch {
-    }
-  }
-  if (!user) {
-    navigate('/')
-    return
+      await handleCreateBlog(blogObject);
+      setTitle("");
+      setAuthor("");
+      setUrl("");
+    } catch {}
+  };
+  if (!loginState.user) {
+    navigate("/");
+    return;
   }
   return (
     <>
-      <Notification message={notifMessage} />
+      <Notification />
       <h2>create new</h2>
       <form onSubmit={handler}>
         <TextField
@@ -63,7 +63,7 @@ const CreateBlogForm = ({ handleCreateBlog, notifMessage, user }) => {
         </div>
       </form>
     </>
-  )
-}
+  );
+};
 
-export default CreateBlogForm
+export default CreateBlogForm;

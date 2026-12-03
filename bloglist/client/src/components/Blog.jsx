@@ -1,40 +1,41 @@
-import blogService from "../services/blogs";
 import { useNavigate } from "react-router-dom";
 import { Paper, Typography, Link, Button, Box, Stack } from "@mui/material";
+import { useBlogs } from "../hooks/useBlogs";
+import useLogin from "../hooks/useLogin";
+import Comments from "./Comments";
 
-const Blog = ({ blog, user, setBlogs }) => {
+const Blog = ({ blog }) => {
+  const { updateBlog, deleteBlog } = useBlogs();
   const navigate = useNavigate();
-  const handleBlogUpdate = (updatedBlog) => {
-    setBlogs((prevBlogs) =>
-      prevBlogs.map((blog) =>
-        blog.id === updatedBlog.id ? updatedBlog : blog,
-      ),
-    );
-  };
+  const { state: loginState } = useLogin();
 
-  const handleLike = async (blog) => {
+  const handleLike = (blog) => {
     const updatedBlog = { ...blog };
     updatedBlog.likes = updatedBlog.likes + 1;
     updatedBlog.user = updatedBlog.user.id;
-    const response = await blogService.update(blog.id, updatedBlog);
-    handleBlogUpdate(response);
+    updateBlog(updatedBlog);
   };
 
-  const handleBlogDelete = (idToDelete) => {
-    setBlogs((prevBlogs) => prevBlogs.filter((blog) => blog.id !== idToDelete));
-  };
   const handleRemove = async (blog) => {
     if (window.confirm(`Remove blog ${blog.title} by ${blog.author}`)) {
-      await blogService.remove(blog.id);
-      handleBlogDelete(blog.id);
+      deleteBlog(blog.id);
       navigate("/");
     }
   };
   if (!blog) {
-    return <h2>404-Page not found</h2>;
+    return (
+      <div>
+        <h2>404-Page not found</h2>
+        <h2>Something went wrong :(</h2>
+        <h4>Please make a bug report to mluukkai in Discord</h4>
+      </div>
+    );
   }
 
-  const canRemove = user && blog.user && user.username === blog.user.username;
+  const canRemove =
+    loginState.user &&
+    blog.user &&
+    loginState.user.username === blog.user.username;
 
   return (
     <Box sx={{ mt: 3, maxWidth: 650 }}>
@@ -47,7 +48,6 @@ const Blog = ({ blog, user, setBlogs }) => {
         }}
       >
         <Stack spacing={1.2}>
-          {/* Blog Title */}
           <Typography
             variant="h5"
             sx={{
@@ -59,7 +59,6 @@ const Blog = ({ blog, user, setBlogs }) => {
             {blog.title}
           </Typography>
 
-          {/* Author */}
           <Typography
             sx={{
               color: "#555",
@@ -69,7 +68,6 @@ const Blog = ({ blog, user, setBlogs }) => {
             by {blog.author}
           </Typography>
 
-          {/* URL */}
           <Box>
             <Link
               href={blog.url}
@@ -85,17 +83,15 @@ const Blog = ({ blog, user, setBlogs }) => {
             </Link>
           </Box>
 
-          {/* Added by */}
           <Typography
             sx={{
               color: "#444",
               fontSize: "0.95rem",
             }}
           >
-            Added by {blog.user?.name || blog.user?.username}
+            Added by {blog.user.name || blog.user.username}
           </Typography>
 
-          {/* Likes & Buttons */}
           <Box
             sx={{
               display: "flex",
@@ -110,7 +106,7 @@ const Blog = ({ blog, user, setBlogs }) => {
               {blog.likes} {blog.likes === 1 ? "like" : "likes"}
             </Typography>
 
-            {user && (
+            {loginState.user && (
               <Button
                 variant="outlined"
                 size="small"
@@ -145,6 +141,8 @@ const Blog = ({ blog, user, setBlogs }) => {
               </Button>
             )}
           </Box>
+
+          <Comments id={blog.id} />
         </Stack>
       </Paper>
     </Box>

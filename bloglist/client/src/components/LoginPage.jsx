@@ -1,41 +1,55 @@
-import LoginForm from './LoginForm'
-import blogService from '../services/blogs'
-import loginService from '../services/login'
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import LoginForm from "./LoginForm";
+import loginService from "../services/login";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import useNotify from "../hooks/useNotify";
 
-const LoginPage = ({ user, setUser }) => {
-  const [notifMessage, setNotifMessage] = useState(null)
-  const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('')
-  const navigate = useNavigate()
+import useLogin from "../hooks/useLogin";
 
-  const handleLogin = async event => {
-    event.preventDefault()
+const LoginPage = () => {
+  const { dispatch: loginDispatch } = useLogin();
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const navigate = useNavigate();
+  const { dispatch: notifyDispatch } = useNotify();
+
+  const handleLogin = async (event) => {
+    event.preventDefault();
     try {
-      const user = await loginService.login({ username, password })
-      blogService.setToken(user.token)
-      window.localStorage.setItem(
-        'loggedBlogappUser', JSON.stringify(user)
-      )
-      setUser(user)
-      setUsername('')
-      setPassword('')
-      navigate('/')
+      const user = await loginService.login({ username, password });
+      loginDispatch({
+        type: "login",
+        payload: {
+          user: user,
+        },
+      });
+      setUsername("");
+      setPassword("");
+      navigate("/");
     } catch {
-      setNotifMessage({ text: `wrong username or password`, type: 'error' })
+      notifyDispatch({
+        type: "error",
+        payload: {
+          text: `wrong username or password`,
+        },
+      });
       setTimeout(() => {
-        setNotifMessage(null)
-      }, 5000)
+        notifyDispatch({ type: "RESET" });
+      }, 5000);
     }
-  }
+  };
 
   return (
-    <div><LoginForm notifMessage={notifMessage} handleLogin={handleLogin} username={username}
-      setUsername={setUsername} password={password} setPassword={setPassword} /> </div>
-  )
-}
+    <div>
+      <LoginForm
+        handleLogin={handleLogin}
+        username={username}
+        setUsername={setUsername}
+        password={password}
+        setPassword={setPassword}
+      />{" "}
+    </div>
+  );
+};
 
-export default LoginPage
-
-
+export default LoginPage;
