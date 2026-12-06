@@ -91,17 +91,17 @@ const App = () => {
           </Button>
           {loginState.user && (
             <Button color="inherit" component={Link} to="/create" sx={style}>
-              new blog
+              novo blog
             </Button>
           )}
           {!loginState.user && (
             <Button color="inherit" component={Link} to="/login" sx={style}>
-              login
+              entrar
             </Button>
           )}
           {loginState.user && (
             <Button color="inherit" onClick={logout} sx={style}>
-              logout
+              sair
             </Button>
           )}
         </Toolbar>

@@ -12,17 +12,17 @@ const BlogsPage = () => {
     fetchData();
   }, []);
   if (!users) {
-    return <div>Loading</div>;
+    return <div>Carregando</div>;
   }
   return (
     <div>
-      <h1>Users</h1>
+      <h1>Usuários</h1>
       <table className="users-table">
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Username</th>
-            <th>Blogs created</th>
+            <th>Nome</th>
+            <th>Nome de usuário</th>
+            <th>Blogs criados</th>
           </tr>
         </thead>
         <tbody>

@@ -58,7 +58,7 @@ const SignUpForm = () => {
   return (
     <Box sx={{ maxWidth: 400, mt: 4 }}>
       <Typography variant="h5" fontWeight="bold" gutterBottom>
-        Create an account
+        Criar uma conta
       </Typography>
 
       {error && (
@@ -73,32 +73,32 @@ const SignUpForm = () => {
         sx={{ display: "flex", flexDirection: "column", gap: 2 }}
       >
         <TextField
-          label="Name"
+          label="Nome"
           variant="standard"
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
         />
         <TextField
-          label="Username"
+          label="Nome de usuário"
           variant="standard"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           required
         />
         <PasswordField
-          label="Password"
+          label="Senha"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
         />
 
         <PasswordField
-          label="Confirm Password"
+          label="Confirmar senha"
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
           error={passwordsMismatch}
-          helperText={passwordsMismatch ? "Passwords do not match" : ""}
+          helperText={passwordsMismatch ? "Senhas não combinam" : ""}
           required
         />
 
@@ -108,13 +108,13 @@ const SignUpForm = () => {
           disabled={loading || passwordsMismatch}
           sx={{ mt: 1, alignSelf: "flex-start" }}
         >
-          {loading ? "Creating..." : "Sign Up"}
+          {loading ? "Criando..." : "Registrar"}
         </Button>
 
         <Typography variant="body2" sx={{ mt: 1 }}>
-          Already have an account?{" "}
+          Já tem uma conta?{" "}
           <Link component={RouterLink} to="/login">
-            Log in
+            Entrar
           </Link>
         </Typography>
       </Box>

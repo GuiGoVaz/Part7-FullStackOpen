@@ -4,7 +4,7 @@ import BlogForm from "./BlogForm";
 const BlogsPage = () => {
   return (
     <div>
-      <h2>blogs</h2>
+      <h2>Blogs</h2>
       <Notification />
       <BlogForm />
     </div>

@@ -35,20 +35,20 @@ const LoginForm = (props) => {
           mb: 1,
         }}
       >
-        Log in to application
+        Logar no aplicativo
         <Notification />
       </Typography>
 
       <TextField
         variant="standard"
-        placeholder="username"
+        placeholder="nome de usuário"
         value={props.username}
         onChange={({ target }) => props.setUsername(target.value)}
         fullWidth
         sx={inputStyle}
       />
       <PasswordField
-        label="Password"
+        label="senha"
         value={props.password}
         onChange={(e) => props.setPassword(e.target.value)}
         required

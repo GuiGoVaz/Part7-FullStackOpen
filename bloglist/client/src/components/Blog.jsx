@@ -17,7 +17,7 @@ const Blog = ({ blog }) => {
   };
 
   const handleRemove = async (blog) => {
-    if (window.confirm(`Remove blog ${blog.title} by ${blog.author}`)) {
+    if (window.confirm(`Remover blog ${blog.title} de ${blog.author}`)) {
       deleteBlog(blog.id);
       navigate("/");
     }
@@ -25,9 +25,9 @@ const Blog = ({ blog }) => {
   if (!blog) {
     return (
       <div>
-        <h2>404-Page not found</h2>
-        <h2>Something went wrong :(</h2>
-        <h4>Please make a bug report to mluukkai in Discord</h4>
+        <h2>404-Página não encontrada</h2>
+        <h2>Algo deu errado :(</h2>
+        <h4>Por favor deixe um comentário de erro para Gui no discord</h4>
       </div>
     );
   }
@@ -65,7 +65,7 @@ const Blog = ({ blog }) => {
               fontSize: "1.05rem",
             }}
           >
-            by {blog.author}
+            de {blog.author}
           </Typography>
 
           <Box>
@@ -89,7 +89,7 @@ const Blog = ({ blog }) => {
               fontSize: "0.95rem",
             }}
           >
-            Added by {blog.user.name || blog.user.username}
+            Adicionado por {blog.user.name || blog.user.username}
           </Typography>
 
           <Box
@@ -137,7 +137,7 @@ const Blog = ({ blog }) => {
                   minWidth: "auto",
                 }}
               >
-                REMOVE
+                REMOVER
               </Button>
             )}
           </Box>

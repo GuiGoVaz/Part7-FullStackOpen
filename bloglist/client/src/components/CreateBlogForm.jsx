@@ -32,17 +32,17 @@ const CreateBlogForm = ({ handleCreateBlog }) => {
   return (
     <>
       <Notification />
-      <h2>create new</h2>
+      <h2>Criar blog</h2>
       <form onSubmit={handler}>
         <TextField
-          label="title:"
+          label="título:"
           value={title}
           onChange={({ target }) => setTitle(target.value)}
           sx={{ mb: 2 }}
         />
         <div>
           <TextField
-            label="author:"
+            label="autor:"
             value={author}
             onChange={({ target }) => setAuthor(target.value)}
             sx={{ mb: 2 }}
@@ -58,7 +58,7 @@ const CreateBlogForm = ({ handleCreateBlog }) => {
         </div>
         <div>
           <Button type="submit" variant="contained" style={{ marginTop: 10 }}>
-            create
+            criar
           </Button>
         </div>
       </form>

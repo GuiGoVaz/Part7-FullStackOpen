@@ -11,12 +11,12 @@ const User = ({ userId }) => {
     fetchData();
   }, []);
   if (!user) {
-    return <div>Loading</div>;
+    return <div>Carregando</div>;
   }
   return (
     <div>
       <h2>{user.name}</h2>
-      <h3>added blogs</h3>
+      <h3>Blogs adicionados</h3>
       <ul>
         {user.blogs.map((blog) => {
           return <li key={blog.id}>{blog.title}</li>;

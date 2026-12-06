@@ -12,7 +12,7 @@ const BlogForm = () => {
           <li key={blog.id}>
             <Link
               to={`/blogs/${blog.id}`}
-            >{`${blog.title} by ${blog.author}`}</Link>
+            >{`${blog.title} de ${blog.author}`}</Link>
           </li>
         );
       })}

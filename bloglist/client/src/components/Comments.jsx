@@ -31,7 +31,7 @@ const Comments = ({ id }) => {
   return (
     <Box sx={{ pt: 2 }}>
       <Typography variant="h6" sx={{ fontWeight: 600, mb: 1.5 }}>
-        comments
+        comentários
       </Typography>
       <Box
         component="form"
@@ -44,12 +44,12 @@ const Comments = ({ id }) => {
       >
         <TextField
           size="small"
-          label="add a comment"
+          label="adicione um comentário"
           value={comment}
           onChange={({ target }) => setComment(target.value)}
         />
         <Button type="submit" variant="contained" sx={{ whiteSpace: "nowrap" }}>
-          ADD COMMENT
+          ADICIONAR COMENTÁRIO
         </Button>
       </Box>
       {commentList.length > 0 && (
