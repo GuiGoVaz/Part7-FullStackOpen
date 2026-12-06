@@ -14,7 +14,7 @@ import { useBlogs } from "./hooks/useBlogs";
 import useLogin from "./hooks/useLogin";
 import UsersPage from "./components/UsersPage";
 import persistentUser from "./services/persistentUser";
-import SignUpForm from "./components/SignupForm";
+import SignUpForm from "./components/SignUpForm";
 
 const App = () => {
   const navigate = useNavigate();
