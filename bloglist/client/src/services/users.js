@@ -6,4 +6,9 @@ const getUsers = async () => {
   return response.data;
 };
 
-export default { getUsers };
+const create = async (newUser) => {
+  const response = await axios.post(baseUrl, newUser);
+  return response.data;
+};
+
+export default { getUsers, create };

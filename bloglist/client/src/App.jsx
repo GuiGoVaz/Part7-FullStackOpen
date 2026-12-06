@@ -14,6 +14,7 @@ import { useBlogs } from "./hooks/useBlogs";
 import useLogin from "./hooks/useLogin";
 import UsersPage from "./components/UsersPage";
 import persistentUser from "./services/persistentUser";
+import SignUpForm from "./components/SignupForm";
 
 const App = () => {
   const navigate = useNavigate();
@@ -152,6 +153,14 @@ const App = () => {
           element={
             <ErrorBoundary FallbackComponent={ErrorFallback}>
               <User userId={userId} />
+            </ErrorBoundary>
+          }
+        />
+        <Route
+          path="/signup"
+          element={
+            <ErrorBoundary FallbackComponent={ErrorFallback}>
+              <SignUpForm />
             </ErrorBoundary>
           }
         />

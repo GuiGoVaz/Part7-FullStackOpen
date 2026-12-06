@@ -1,5 +1,7 @@
-import { Box, Typography, TextField, Button } from "@mui/material";
+import { Box, Typography, TextField, Button, Link } from "@mui/material";
 import Notification from "./Notification";
+import { Link as RouterLink } from "react-router-dom";
+import PasswordField from "./PasswordField";
 
 const LoginForm = (props) => {
   const inputStyle = {
@@ -45,15 +47,11 @@ const LoginForm = (props) => {
         fullWidth
         sx={inputStyle}
       />
-
-      <TextField
-        variant="standard"
-        type="password"
-        placeholder="password"
+      <PasswordField
+        label="Password"
         value={props.password}
-        onChange={({ target }) => props.setPassword(target.value)}
-        fullWidth
-        sx={inputStyle}
+        onChange={(e) => props.setPassword(e.target.value)}
+        required
       />
 
       <Box sx={{ mt: 1 }}>
@@ -78,6 +76,34 @@ const LoginForm = (props) => {
           LOGIN
         </Button>
       </Box>
+      <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
+        Não tem uma conta?{" "}
+        <Link
+          component={RouterLink}
+          to="/signup"
+          underline="none"
+          sx={{
+            color: "primary.main", // #1976d2
+            fontWeight: 600,
+            position: "relative",
+            "&::after": {
+              content: '""',
+              position: "absolute",
+              width: "0%",
+              height: "2px",
+              bottom: -2,
+              left: 0,
+              backgroundColor: "primary.main",
+              transition: "width 0.25s ease",
+            },
+            "&:hover::after": {
+              width: "100%",
+            },
+          }}
+        >
+          Registre-se
+        </Link>
+      </Typography>
     </Box>
   );
 };
